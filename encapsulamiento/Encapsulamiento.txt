@@ -1,0 +1,109 @@
+
+//"El encapsulamiento en C# es una técnica para proteger los datos de un objeto,
+//ocultándolos del acceso directo y controlando su modificación mediante propiedades o métodos.
+//Esto mejora la seguridad, evita errores y permite aplicar validaciones antes de cambiar un valor."
+
+
+// ¿Por qué es importante?
+//Sirve para:
+
+//Proteger los datos de cambios incorrectos.
+
+//Evitar errores en el código.
+
+//Dar control sobre cómo se usan los datos.
+
+//Mejorar la seguridad y organización del programa.
+
+
+
+//¿Cómo se aplica en C#?
+//En C#, el encapsulamiento se logra con modificadores de acceso y propiedades.
+
+//Los más comunes son:
+
+//public → Se puede acceder desde cualquier parte.
+
+//private → Solo se puede acceder desde dentro de la misma clase.
+
+//protected → Accesible desde la clase y sus clases hijas.
+
+//internal → Accesible solo dentro del mismo proyecto.
+
+
+
+
+
+
+
+
+
+// ejercicio 
+
+
+using System;
+
+namespace encapsulamiento
+{
+    // Clase que representa una cuenta bancaria (encapsulamiento)
+    public class CuentaBancaria
+    {
+        // Campo privado (solo accesible dentro de esta clase)
+        private double saldo;
+
+        // Propiedad pública para leer el saldo.
+        // El set es private para que solo la propia clase pueda modificarlo.
+        public double Saldo
+        {
+            get { return saldo; }
+            private set { saldo = value; }
+        }
+
+        // Método para depositar dinero (controlado)
+        public void Depositar(double monto)
+        {
+            if (monto > 0)
+            {
+                Saldo += monto;
+                Console.WriteLine($"Depósito exitoso: ${monto}");
+            }
+            else
+            {
+                Console.WriteLine("El monto a depositar debe ser positivo.");
+            }
+        }
+
+        // Método para retirar dinero (controlado y con validación)
+        public void Retirar(double monto)
+        {
+            if (monto > 0 && monto <= Saldo)
+            {
+                Saldo -= monto;
+                Console.WriteLine($"Retiro exitoso: ${monto}");
+            }
+            else
+            {
+                Console.WriteLine("Fondos insuficientes o monto inválido.");
+            }
+        }
+    }
+
+    // Clase principal del programa (un solo Main)
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            // Crear y usar la cuenta
+            CuentaBancaria cuenta = new CuentaBancaria();
+
+            cuenta.Depositar(500);
+            cuenta.Retirar(200);
+            cuenta.Retirar(500); // Intento con fondos insuficientes
+
+            Console.WriteLine("Saldo final: $" + cuenta.Saldo);
+
+            Console.WriteLine("Presiona ENTER para salir...");
+            Console.ReadLine();
+        }
+    }
+}
